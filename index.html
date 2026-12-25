@@ -66,7 +66,7 @@
 
   .app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
-  /* CONTENT BELOW MANAGES: Top header banner, title, search box, category dropdown, and Watershed button */
+  /* CONTENT BELOW MANAGES: Top header banner, title, search box (with icon), category dropdown, and Watershed button */
   header {
     background: var(--isu-royal); color: #fff; padding: 10px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -110,7 +110,7 @@
   .nav-prev { left: 10px; }
   .nav-next { right: 10px; }
 
-  /* CONTENT BELOW MANAGES: Slide card layout, left colored sidebar (year/divider/category/badges/metadata), and Learn More button */
+  /* CONTENT BELOW MANAGES: Slide card layout and left colored sidebar (year / white divider / white category / metadata) */
   .slide-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: 0 10px 28px rgba(0,45,86,0.12); width: 100%; max-width: 1520px; height: 100%;
@@ -124,33 +124,31 @@
   }
   .slide-meta::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
   .year-display { font-family: 'Playfair Display', Georgia, serif; font-size: 2.75rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.5px; }
-  .meta-divider { width: 34px; height: 2px; background: var(--gold); margin: 12px 0; }
-  .cat-label { display: inline-block; margin-bottom: 10px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; color: #f4d898; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-  .badge { font-size: 0.67rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff; }
-  .badge.watershed { background: var(--gold); border-color: var(--gold); color: #161a22; }
+  .meta-divider { width: 34px; height: 2px; background: #ffffff; margin: 12px 0; }
+  .cat-label { display: inline-block; margin-bottom: 10px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; color: #ffffff; }
   .meta-kv { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 0.74rem; color: rgba(255,255,255,0.88); }
   .meta-kv div strong { display: block; font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.7px; color: rgba(255,255,255,0.6); font-weight: 600; }
 
+  /* CONTENT BELOW MANAGES: Vintage Blue Learn More button (positioned in the bottom-right of the white box) */
   .learn-link {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     font-size: 0.78rem; font-weight: 600; color: #000000; text-decoration: none;
-    padding: 7px 12px; border-radius: 6px; border: 1px solid #4ab6e0;
-    background: #66CEF6; transition: all 0.15s;
+    padding: 7px 16px; border-radius: 6px; border: 1px solid #4ab6e0;
+    background: #66CEF6; transition: all 0.15s; white-space: nowrap;
   }
   .learn-link:hover { background: #4ab6e0; color: #000000; border-color: #3aa0c8; }
 
-  /* CONTENT BELOW MANAGES: Right side of the slide card (event title, narrative text, Impact box, and legal citation) */
+  /* CONTENT BELOW MANAGES: Right side of the slide card (event title, narrative text, ice-blue Impact box, citation, and Learn More button) */
   .slide-content { padding: 18px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
   .slide-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.52rem; font-weight: 700; color: var(--navy); line-height: 1.24; }
   .slide-body p { font-size: 0.9rem; line-height: 1.5; color: var(--ink); margin-bottom: 8px; }
   .slide-body p:last-child { margin-bottom: 0; }
-  .impact-box { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 12px 15px; }
-  .impact-box h3 { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7c5f1f; margin-bottom: 4px; }
+  .impact-box { background: #eef5fb; border-left: 4px solid #0053A5; border-radius: 0 8px 8px 0; padding: 12px 15px; margin-top: 28px; }
+  .impact-box h3 { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #003665; margin-bottom: 4px; }
   .impact-box p { font-size: 0.88rem; line-height: 1.52; color: #2c2618; font-style: italic; }
 
-  .details-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-  .citation-tag { font-size: 0.75rem; color: var(--muted); font-family: Georgia, serif; font-style: italic; }
+  .details-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .citation-tag { font-size: 0.75rem; color: var(--muted); font-family: Georgia, serif; font-style: italic; margin-right: auto; }
 
   /* CONTENT BELOW MANAGES: Bottom 7-lane swimlane timeline wrapper, toolbar, zoom controls, and widened lane labels */
   footer.swimlanes-wrap { background: #fff; border-top: 2px solid var(--border); display: flex; flex-direction: column; height: 292px; flex-shrink: 0; }
@@ -250,10 +248,10 @@
   </footer>
 
   <!-- CONTENT BELOW MANAGES: Copyright footer and link back to the Google Sites project page -->
-  <footer style="background:#003665; color:#ffffff; text-align:center; padding:7px 16px; font-family:'Inter',sans-serif; font-size:12px; border-top:2px solid #b08a3b; flex-shrink:0;">
-    <span>&copy; 2026 Ryan Willerton &nbsp;|&nbsp; <strong>History of U.S. Higher Education Timeline</strong></span>
-    <span style="opacity:0.75; margin:0 8px;">&bull;</span>
-    <a href="https://sites.google.com/view/higher-ed-history-timeline/" target="_blank" rel="noopener noreferrer" style="color:#f5eedb; text-decoration:underline; font-weight:500;">Learn more about this project</a>
+  <footer style="background:#003665; color:#ffffff; text-align:center; padding:7px 16px; font-family:'Inter',sans-serif; font-size:12px; border-top:2px solid #000000; flex-shrink:0;">
+    <span>&copy; History of U.S. Higher Education Timeline Project</span>
+    <span style="opacity:0.75; margin:0 8px;">|</span>
+    <a href="https://sites.google.com/view/higher-ed-history-timeline/" target="_blank" rel="noopener noreferrer" style="color:#f5eedb; text-decoration:underline; font-weight:500;">Learn more</a>
   </footer>
 
 </div>
@@ -386,7 +384,7 @@ function go(idx) {
   highlightActiveMarker();
 }
 
-// CONTENT BELOW MANAGES: Building and displaying the selected event slide card (metadata, badges, narrative, impact, citation)
+// CONTENT BELOW MANAGES: Building and displaying the selected event slide card (metadata, narrative, impact, citation, and Learn More button)
 function renderSlide() {
   const wrap = $('slideContainer');
   if (!filtered.length) {
@@ -398,11 +396,6 @@ function renderSlide() {
   const r = filtered[currentIdx];
   const color = LANE_COLOR[r.category] || '#1b2a4a';
   const yearDisplay = (r.endYear && r.endYear !== r.startYear) ? `${r.startYear}–${r.endYear}` : `${r.startYear}`;
-
-  const badges = [];
-  if (r.watershed) badges.push(`<span class="badge watershed">&#9670; Watershed</span>`);
-  if (r.firsts) badges.push(`<span class="badge">${escapeHtml(r.firsts)}</span>`);
-  if (r.publicOrPrivate) badges.push(`<span class="badge">${escapeHtml(r.publicOrPrivate)}</span>`);
 
   const kv = [];
   if (r.typeOfAction) kv.push(`<div><strong>Type of Action</strong>${escapeHtml(r.typeOfAction)}</div>`);
@@ -425,18 +418,18 @@ function renderSlide() {
           <div class="year-display">${yearDisplay}</div>
           <div class="meta-divider"></div>
           <div class="cat-label">${escapeHtml(r.category)}</div>
-          <div class="badge-row">${badges.join('')}</div>
           <div class="meta-kv">${kv.join('')}</div>
-        </div>
-        <div>
-          ${learnMoreHtml}
         </div>
       </aside>
       <section class="slide-content">
         <h2 class="slide-title">${escapeHtml(r.title)}</h2>
         <div class="slide-body">${paras}</div>
         ${r.impact ? `<div class="impact-box"><h3>Impact on Higher Education</h3><p>${escapeHtml(r.impact)}</p></div>` : ''}
-        ${r.legalCitation ? `<div class="details-footer"><span class="citation-tag">${escapeHtml(r.legalCitation)}</span></div>` : ''}
+        ${(r.legalCitation || learnMoreHtml) ? `
+          <div class="details-footer">
+            ${r.legalCitation ? `<span class="citation-tag">${escapeHtml(r.legalCitation)}</span>` : ''}
+            ${learnMoreHtml}
+          </div>` : ''}
       </section>
     </article>
   `;

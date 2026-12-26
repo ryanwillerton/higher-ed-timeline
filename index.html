@@ -333,6 +333,7 @@ function loadData() {
           id: idx + 1,
           title: get("EVENT"),
           foundedAs: get("FOUNDED AS"),
+          motto: get("MOTTO"),
           category: get("CATEGORY"),
           firsts: get("FIRSTS"),
           description: get("NARRATIVE"),
@@ -383,7 +384,7 @@ function applyFilters() {
     if (cat !== 'ALL' && r.category !== cat) return false;
     if (wsOnly && !r.watershed) return false;
     if (q) {
-      const hay = `${r.title} ${r.foundedAs} ${r.description} ${r.impact} ${r.legalCitation} ${r.category} ${r.presidentNumber} ${r.presidentParty}`.toLowerCase();
+      const hay = `${r.title} ${r.foundedAs} ${r.motto} ${r.description} ${r.impact} ${r.legalCitation} ${r.category} ${r.presidentNumber} ${r.presidentParty}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -432,16 +433,17 @@ function renderSlide() {
 
   const kv = [];
   if (r.foundedAs) kv.push(`<div><strong>Founded As</strong>${escapeHtml(r.foundedAs)}</div>`);
+  if (r.faithCommunity) {
+    const faithLabel = r.category === "College Foundings" ? "FAITH INFLUENCE AT FOUNDING" : "Faith Community";
+    kv.push(`<div><strong>${faithLabel}</strong>${escapeHtml(r.faithCommunity)}</div>`);
+  }
+  if (r.motto) kv.push(`<div><strong>Motto</strong>${formatInline(r.motto)}</div>`);
   if (r.typeOfAction) kv.push(`<div><strong>Type of Action</strong>${escapeHtml(r.typeOfAction)}</div>`);
   if (r.typeOfInstitution) {
     const instHtml = r.category === "College Foundings"
       ? r.typeOfInstitution.split(',').map(s => escapeHtml(s.trim())).filter(Boolean).join('<br>')
       : escapeHtml(r.typeOfInstitution);
-    kv.push(`<div><strong>Institution Type</strong>${instHtml}</div>`);
-  }
-  if (r.faithCommunity) {
-    const faithLabel = r.category === "College Foundings" ? "FAITH INFLUENCE AT FOUNDING" : "Faith Community";
-    kv.push(`<div><strong>${faithLabel}</strong>${escapeHtml(r.faithCommunity)}</div>`);
+    kv.push(`<div><strong>Classification</strong>${instHtml}</div>`);
   }
 
   const learnMoreHtml = (r.learnMore && /^https?:\/\//i.test(r.learnMore))

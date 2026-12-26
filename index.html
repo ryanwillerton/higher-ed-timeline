@@ -465,9 +465,9 @@ function renderSlide() {
   $('nextBtn').disabled = currentIdx === filtered.length - 1;
 }
 
-// CONTENT BELOW MANAGES: Timeline zoom level (50% to 500%) and converting calendar years into pixel positions
+// CONTENT BELOW MANAGES: Timeline zoom level (50% to 200%, with 100% = old 300% width) and converting calendar years into pixel positions
 function setZoom(z) {
-  zoom = Math.max(0.5, Math.min(5.0, z));
+  zoom = Math.max(0.5, Math.min(2.0, z));
   $('zoomLabel').textContent = `${Math.round(zoom * 100)}%`;
   renderSwimlanes();
 }
@@ -481,7 +481,7 @@ function renderSwimlanes() {
   const labelsEl = $('laneLabels');
   const canvas = $('timelineCanvas');
   const scrollWrap = $('timelineScroll');
-  const width = Math.max(scrollWrap.clientWidth * zoom, 1100 * zoom);
+  const width = Math.max(scrollWrap.clientWidth * zoom * 3, 1100 * zoom * 3);
   canvas.style.width = `${width}px`;
 
   const catCounts = {};
@@ -505,7 +505,7 @@ function renderSwimlanes() {
   });
 
   let html = `<div class="year-ruler">`;
-  const step = zoom >= 2 ? 20 : 50;
+  const step = zoom >= 0.75 ? 20 : 50;
   for (let y = 1650; y <= 2025; y += step) {
     const x = yearToPx(y, width);
     html += `<div class="ruler-tick" style="left:${x}px">${y}</div>`;

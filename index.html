@@ -332,6 +332,7 @@ function loadData() {
         return {
           id: idx + 1,
           title: get("EVENT"),
+          foundedAs: get("FOUNDED AS"),
           category: get("CATEGORY"),
           firsts: get("FIRSTS"),
           description: get("NARRATIVE"),
@@ -382,7 +383,7 @@ function applyFilters() {
     if (cat !== 'ALL' && r.category !== cat) return false;
     if (wsOnly && !r.watershed) return false;
     if (q) {
-      const hay = `${r.title} ${r.description} ${r.impact} ${r.legalCitation} ${r.category} ${r.presidentNumber} ${r.presidentParty}`.toLowerCase();
+      const hay = `${r.title} ${r.foundedAs} ${r.description} ${r.impact} ${r.legalCitation} ${r.category} ${r.presidentNumber} ${r.presidentParty}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -430,6 +431,7 @@ function renderSlide() {
     : '';
 
   const kv = [];
+  if (r.foundedAs) kv.push(`<div><strong>Founded As</strong>${escapeHtml(r.foundedAs)}</div>`);
   if (r.typeOfAction) kv.push(`<div><strong>Type of Action</strong>${escapeHtml(r.typeOfAction)}</div>`);
   if (r.typeOfInstitution) {
     const instHtml = r.category === "College Foundings"

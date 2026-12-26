@@ -420,7 +420,12 @@ function renderSlide() {
 
   const kv = [];
   if (r.typeOfAction) kv.push(`<div><strong>Type of Action</strong>${escapeHtml(r.typeOfAction)}</div>`);
-  if (r.typeOfInstitution) kv.push(`<div><strong>Institution Type</strong>${escapeHtml(r.typeOfInstitution)}</div>`);
+  if (r.typeOfInstitution) {
+    const instHtml = r.category === "College Foundings"
+      ? r.typeOfInstitution.split(',').map(s => escapeHtml(s.trim())).filter(Boolean).join('<br>')
+      : escapeHtml(r.typeOfInstitution);
+    kv.push(`<div><strong>Institution Type</strong>${instHtml}</div>`);
+  }
   if (r.faithCommunity) {
     const faithLabel = r.category === "College Foundings" ? "FAITH INFLUENCE AT FOUNDING" : "Faith Community";
     kv.push(`<div><strong>${faithLabel}</strong>${escapeHtml(r.faithCommunity)}</div>`);
